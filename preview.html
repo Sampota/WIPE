@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESPN Player Wipe Embedded Logo Preview</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #222;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+        }
+        .preview-area {
+            position: relative;
+            width: 100%;
+            height: 450px;
+            background: #000;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 2px solid #444;
+        }
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('screen-20261212-002300~2.mp4') no-repeat center center;
+            background-size: cover;
+        }
+        .wipe-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo {
+            max-width: 200px;
+            max-height: 150px;
+            opacity: 0.9;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .slider {
+            width: 100%;
+        }
+        .info {
+            background: #333;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ESPN Player Wipe Embedded Logo Preview</h1>
+        
+        <div class="preview-area">
+            <!-- Background: first frame of the video -->
+            <div class="video-background"></div>
+            
+            <!-- Wipe overlay with logo -->
+            <div class="wipe-overlay" id="wipeOverlay">
+                <img src="FB_IMG_1796919554788.jpg" alt="Embedded Logo" class="logo" id="logo">
+            </div>
+        </div>
+        
+        <div class="controls">
+            <label for="wipeSlider">Wipe Progress:</label>
+            <input type="range" id="wipeSlider" class="slider" min="0" max="100" value="0">
+        </div>
+        
+        <div class="info">
+            <p>This preview simulates a wipe transition with an embedded logo, as implemented by the <code>ESPN Player Wipe Embedded Logo.asi</code> plugin.</p>
+            <p>Use the slider to scrub the wipe progress. The logo is overlaid during the transition.</p>
+        </div>
+    </div>
+
+    <script>
+        const wipeSlider = document.getElementById('wipeSlider');
+        const wipeOverlay = document.getElementById('wipeOverlay');
+        
+        wipeSlider.addEventListener('input', function() {
+            const progress = this.value;
+            wipeOverlay.style.width = `${progress}%`;
+            
+            // Fade the logo in/out based on progress
+            const logo = document.getElementById('logo');
+            if (progress > 20 && progress < 80) {
+                logo.style.opacity = '0.9';
+            } else {
+                logo.style.opacity = '0.3';
+            }
+        });
+    </script>
+</body>
+</html>
